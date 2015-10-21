@@ -1,0 +1,98 @@
+This is a list of available classes in SkyPy.  Internally, each class is instantiated with a parent Skype instance, and the raw dict from the Skype API call (accessible via the `raw` property).
+
+### Skype
+
+Fields:
+* `me`: property link to the **SkypeUser** of the logged-in account
+* `contacts`: list of contacts for the current user
+
+Methods:
+* `getContact(id)`: retrieve a specific contact by their username
+* `searchUsers(query)`: search the Skype Directory for users
+* `getUser(id)`: retrieve public information about any user
+* `getChats()`: retrieve a list of any new conversations since the last call
+* `getChat(id)`: retrieve a specific conversation by its identifier
+* `getEvents()`: retrieve a list of any new events since the last call
+* `setPresence([online])`: set the current user's status to Online or Hidden
+
+### SkypeObj
+
+Base object type, inherited by most other types.
+
+## Users and conversations
+
+### SkypeUser
+
+Fields:
+* `id`: Skype username
+* `type`: user type, probably `"skype"`
+* `authorised`: whether the current user has added them as a contact
+* `blocked`: whether the current user has blocked them
+* `name`: dictionary of name parts, keys `first` and `last`
+* `location`: dictionary of address, keys `city`, `state`, `country`
+* `language`: two-letter language code
+* `phones`: list of phone numbers
+* `avatar`: URL to avatar image
+* `mood`: mood message
+* `chat`: property link to the relevant 1-to-1 **SkypeChat**
+
+### SkypeChat
+
+Fields:
+* `id`: conversation identifier, e.g. `8:<username>` or `19:<thread>@thread.skype`
+
+Methods:
+* `getMsgs()`: retrieve a list of any new messages since the last call
+* `sendMsg(content[, edit])`: send a new message, or edit an existing one
+
+### SkypeMsg
+
+Fields:
+* `id`: the message identifier, probably a timestamp
+* `editId`: if an edit, a reference to the original message
+* `time`: date and time of the message arriving
+* `type`: raw message type
+* `content`: the body of the message
+
+## Events
+
+### SkypeEvent
+
+Fields:
+* `id`: unique event identifier, probably starting from `1000`
+* `time`: date and time of the event occurring
+* `type`: internal event type
+
+All the following types inherit from **SkypeEvent** unless specified otherwise.
+
+### SkypePresenceEvent
+
+Additional fields:
+* `user`: property link to the related **SkypeUser**
+* `status`: new status for this user
+
+### SkypeTypingEvent
+
+Additional fields:
+* `user`: property link to the related **SkypeUser**
+* `chat`: property link to the related **SkypeChat**
+* `active`: whether the user has started or stopped typing
+
+### SkypeMessageEvent
+
+Additional fields:
+* `msgId`: the message identifier
+* `user`: property link to the related **SkypeUser**
+* `chat`: property link to the related **SkypeChat**
+* `content`: the body of the message
+
+### SkypeNewMessageEvent
+
+Inherits from **SkypeMessageEvent**.  No additional fields.
+
+### SkypeEditMessageEvent
+
+Inherits from **SkypeMessageEvent**.
+
+Additional fields:
+* `editId`: identifier of the original message
