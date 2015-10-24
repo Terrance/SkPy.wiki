@@ -14,7 +14,7 @@ Pull out the `pie` and `etm` values (both hidden inputs with corresponding ids/n
 
 If an input field with id `recaptcha_response_field` exists, a Captcha must be completed to login.
 
-**POST https://login.skype.com/login?client_id=...&redirect_uri=...**
+**POST https://login.skype.com/login**
 
 URL parameters:
 * `client_id`: `578134`
@@ -69,3 +69,11 @@ The list of resources used here:
 /v1/users/ME/conversations/ALL/messages
 /v1/users/ME/conversations/ALL/properties
 ```
+
+## Static resources
+
+**GET https://static-asm.secure.skypeassets.com/pes/v1/configs/21280e53cdb24cde94cf4d4d0f5cb7c7/views/en**
+
+Retrieve a list of all emoticons and videos, along with shortcuts and visibility.
+
+_The **21280e53cdb24cde94cf4d4d0f5cb7c7** is likely to change as new emoticon packs are released._
