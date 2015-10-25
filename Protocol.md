@@ -70,6 +70,11 @@ The list of resources used here:
 /v1/users/ME/conversations/ALL/properties
 ```
 
+## Response codes
+
+* HTTP 429, error code 803: auth rate limit exceeded (~5 minute cooldown)
+* error code 729: no endpoint created (need to refresh registration token)
+
 ## Static resources
 
 **GET https://static-asm.secure.skypeassets.com/pes/v1/configs/21280e53cdb24cde94cf4d4d0f5cb7c7/views/en**
