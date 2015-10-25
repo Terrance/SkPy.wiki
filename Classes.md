@@ -65,12 +65,6 @@ Fields:
 
 All the following types inherit from **SkypeEvent** unless specified otherwise.
 
-### SkypePresenceEvent
-
-Additional fields:
-* `user`: property link to the related **SkypeUser**
-* `status`: new status for this user
-
 ### SkypeTypingEvent
 
 Additional fields:
@@ -81,18 +75,8 @@ Additional fields:
 ### SkypeMessageEvent
 
 Additional fields:
-* `msgId`: the message identifier
-* `user`: property link to the related **SkypeUser**
-* `chat`: property link to the related **SkypeChat**
-* `content`: the body of the message
+* `msg`: property link to the related **SkypeMessage**
 
-### SkypeNewMessageEvent
+### SkypeNewMessageEvent, SkypeEditMessageEvent
 
-Inherits from **SkypeMessageEvent**.  No additional fields.
-
-### SkypeEditMessageEvent
-
-Inherits from **SkypeMessageEvent**.
-
-Additional fields:
-* `editId`: identifier of the original message
+Both inherit from **SkypeMessageEvent**.
