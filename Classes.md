@@ -40,6 +40,7 @@ Fields:
 
 Fields:
 * `id`: conversation identifier, e.g. `8:<username>` or `19:<thread>@thread.skype`
+* `users`: list of property links to each related **SkypeUser**
 
 Methods:
 * `getMsgs()`: retrieve a list of any new messages since the last call
