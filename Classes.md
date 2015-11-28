@@ -40,11 +40,28 @@ Fields:
 
 Fields:
 * `id`: conversation identifier, e.g. `8:<username>` or `19:<thread>@thread.skype`
-* `users`: list of property links to each related **SkypeUser**
 
 Methods:
 * `getMsgs()`: retrieve a list of any new messages since the last call
 * `sendMsg(content[, edit])`: send a new message, or edit an existing one
+
+### SkypeSingleChat
+
+Inherits from **SkypeChat**.
+
+Additional fields:
+* `user`: property link to the related **SkypeUser**
+
+### SkypeGroupChat
+
+Inherits from **SkypeChat**.
+
+Additional fields:
+* `topic`: description of the conversation
+* `creator`: property link to the related **SkypeUser**
+* `users`: list of property links to each related **SkypeUser**
+* `open`: whether the conversation can be joined by URL/blob
+* `history`: whether full message history is available to new members
 
 ### SkypeMsg
 
