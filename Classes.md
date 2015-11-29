@@ -12,6 +12,7 @@ Methods:
 * `getUser(id)`: retrieve public information about any user
 * `getChats()`: retrieve a list of any new conversations since the last call
 * `getChat(id)`: retrieve a specific conversation by its identifier
+* `getRequests()`: retrieve a list of contact requests
 * `getEvents()`: retrieve a list of any new events since the last call
 * `setPresence([online])`: set the current user's status to Online or Hidden
 
@@ -25,16 +26,35 @@ Base object type, inherited by most other types.
 
 Fields:
 * `id`: Skype username
-* `type`: user type, probably `"skype"`
-* `authorised`: whether the current user has added them as a contact
-* `blocked`: whether the current user has blocked them
-* `name`: dictionary of name parts, keys `first` and `last`
-* `location`: dictionary of address, keys `city`, `state`, `country`
-* `language`: two-letter language code
-* `phones`: list of phone numbers
+* `name`: first and last name
+* `location`: city, region and country of address
 * `avatar`: URL to avatar image
 * `mood`: mood message
 * `chat`: property link to the relevant 1-to-1 **SkypeChat**
+
+Methods:
+* `invite()`: send a contact request to the user
+
+### SkypeContact
+
+Inherits from **SkypeUser**.
+
+Additional fields:
+* `language`: two-letter language code
+* `phones`: list of phone numbers
+* `birthday`: date of birth
+* `authorised`: whether the current user has added them as a contact
+* `blocked`: whether the current user has blocked them
+
+### SkypeRequest
+
+Fields:
+* `user`: property link to the related **SkypeUser**
+* `greeting`: invite message given by the sender
+
+Methods:
+* `accept()`: accept the contact request and add the user to contacts
+* `reject()`: decline the contact request
 
 ### SkypeChat
 
@@ -62,6 +82,7 @@ Additional fields:
 * `users`: list of property links to each related **SkypeUser**
 * `open`: whether the conversation can be joined by URL/blob
 * `history`: whether full message history is available to new members
+* `picture`: URL to group image
 
 ### SkypeMsg
 
