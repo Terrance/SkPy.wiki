@@ -3,7 +3,7 @@ This is a list of available classes in SkyPy.  Internally, each class is instant
 ### Skype
 
 Fields:
-* `me`: property link to the **SkypeUser** of the logged-in account
+* `user`: property link to the **SkypeUser** of the logged-in account
 * `contacts`: list of contacts for the current user
 
 Methods:
@@ -79,7 +79,7 @@ Inherits from **SkypeChat**.
 Additional fields:
 * `topic`: description of the conversation
 * `creator`: property link to the related **SkypeUser**
-* `users`: list of property links to each related **SkypeUser**
+* `users`: list of property links to each **SkypeUser** in the conversation
 * `open`: whether the conversation can be joined by URL/blob
 * `history`: whether full message history is available to new members
 * `picture`: URL to group image
