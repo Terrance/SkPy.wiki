@@ -91,6 +91,8 @@ Additional methods:
 * `setTopic(topic)`: update or clear the conversation topic message
 * `setOpen(open)`: enable or disable public join links
 * `setHistory(history)`: enable or disable conversation history
+* `invite(id)`: add a user to the conversation
+* `kick(id)`: remove a user from the conversation
 * `leave()`: leave the conversation and stop receiving messages
 
 ### SkypeMsg
