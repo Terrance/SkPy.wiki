@@ -85,6 +85,7 @@ Additional fields:
 * `open`: whether the conversation can be joined by URL/blob
 * `history`: whether full message history is available to new members
 * `picture`: URL to group image
+* `joinUrl`: shareable URL to join the chat from a browser
 
 Additional methods:
 * `setTopic(topic)`: update or clear the conversation topic message
