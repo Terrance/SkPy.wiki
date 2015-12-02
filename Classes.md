@@ -12,7 +12,7 @@ Methods:
 * `getUser(id)`: retrieve public information about any user
 * `getChats()`: retrieve a list of any new conversations since the last call
 * `getChat(id)`: retrieve a specific conversation by its identifier
-* `createChat([members])`: create a new group conversation with members
+* `createChat(ids...[, admins])`: create a new group conversation
 * `getRequests()`: retrieve a list of contact requests
 * `getEvents()`: retrieve a list of any new events since the last call
 * `setPresence([online])`: set the current user's status to Online or Hidden
@@ -65,6 +65,7 @@ Fields:
 Methods:
 * `getMsgs()`: retrieve a list of any new messages since the last call
 * `sendMsg(content[, edit])`: send a new message, or edit an existing one
+* `sendFile(content, name)`: upload a file or photo attachment
 * `delete()`: delete the local conversation and history
 
 ### SkypeSingleChat
@@ -91,8 +92,8 @@ Additional methods:
 * `setTopic(topic)`: update or clear the conversation topic message
 * `setOpen(open)`: enable or disable public join links
 * `setHistory(history)`: enable or disable conversation history
-* `invite(id)`: add a user to the conversation
-* `kick(id)`: remove a user from the conversation
+* `addMember(id[, admin])`: add a user to the conversation, or update admin status
+* `removeMember(id)`: remove a user from the conversation
 * `leave()`: leave the conversation and stop receiving messages
 
 ### SkypeMsg
