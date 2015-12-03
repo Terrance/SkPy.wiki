@@ -100,6 +100,13 @@ Additional methods:
 
 ### SkypeMsg
 
+Static methods:
+* `bold(s)`: apply rich bold formatting to a string
+* `italic(s)`: apply rich italic formatting to a string
+* `strike(s)`: apply strikethrough formatting to a string
+* `mono(s)`: apply monospace formatting to a string
+* `emote(s)`: include an emoticon with shortcut expansion
+
 Fields:
 * `id`: the message identifier, probably a timestamp
 * `editId`: if an edit, a reference to the original message
