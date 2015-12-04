@@ -114,6 +114,9 @@ Fields:
 * `type`: raw message type
 * `content`: the body of the message
 
+Methods:
+* `plain([entities])`: convert a rich message to plain text
+
 ## Events
 
 ### SkypeEvent
