@@ -117,6 +117,23 @@ Fields:
 Methods:
 * `plain([entities])`: convert a rich message to plain text
 
+### SkypeContactMsg
+
+Inherits from **SkypeMsg**.
+
+Additional fields:
+* `contact`: property link to the related **SkypeUser**
+
+### SkypeImageMsg
+
+Inherits from **SkypeMsg**.
+
+Additional fields:
+* `name`: filename of the image
+* `full`: API link to the image object
+* `thumbnail`: API link to the image preview
+* `viewUrl`: web URL to view the image in a browser
+
 ## Events
 
 ### SkypeEvent
