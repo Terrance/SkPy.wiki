@@ -105,6 +105,7 @@ Static methods:
 * `italic(s)`: apply rich italic formatting to a string
 * `strike(s)`: apply strikethrough formatting to a string
 * `mono(s)`: apply monospace formatting to a string
+* `link(l[, s])`: create a hyperlink with optional display text
 * `emote(s)`: include an emoticon with shortcut expansion
 
 Fields:
