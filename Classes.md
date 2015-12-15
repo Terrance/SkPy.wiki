@@ -22,7 +22,7 @@ Methods:
 
 Base object type, inherited by most other types.
 
-## Users and conversations
+## Users
 
 ### SkypeUser
 
@@ -48,6 +48,9 @@ Additional fields:
 * `authorised`: whether the current user has added them as a contact
 * `blocked`: whether the current user has blocked them
 
+Additional methods:
+* `delete()`: remove the contact from the current user's contact list
+
 ### SkypeRequest
 
 Fields:
@@ -57,6 +60,8 @@ Fields:
 Methods:
 * `accept()`: accept the contact request and add the user to contacts
 * `reject()`: decline the contact request
+
+## Conversations
 
 ### SkypeChat
 
@@ -161,3 +166,12 @@ Additional fields:
 ### SkypeNewMessageEvent, SkypeEditMessageEvent
 
 Both inherit from **SkypeMessageEvent**.
+
+### SkypeChatUpdateEvent
+
+Additional fields:
+* `chat`: property link to the related **SkypeChat**
+* `horizon`: consumption horizon data
+
+Additional methods:
+* `consume()`: mark the conversation as up-to-date
