@@ -135,10 +135,10 @@ Additional fields:
 Inherits from **SkypeMsg**.
 
 Additional fields:
-* `name`: filename of the image
-* `full`: API link to the image object
-* `thumbnail`: API link to the image preview
-* `viewUrl`: web URL to view the image in a browser
+* `imageName`: filename of the image
+* `imageUrlFull`: API link to the image object
+* `imageUrlThumb`: API link to the image preview
+* `imageUrlView`: web URL to view the image in a browser
 
 ## Events
 
