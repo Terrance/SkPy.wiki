@@ -130,15 +130,20 @@ Inherits from **SkypeMsg**.
 Additional fields:
 * `contact`: property link to the related **SkypeUser**
 
-### SkypeImageMsg
+### SkypeFileMsg
 
 Inherits from **SkypeMsg**.
 
 Additional fields:
-* `imageName`: filename of the image
-* `imageUrlFull`: API link to the image object
-* `imageUrlThumb`: API link to the image preview
-* `imageUrlView`: web URL to view the image in a browser
+* `fileName`: filename of the file
+* `fileSize`: size of the file content
+* `fileUrlFull`: API link to the file object
+* `fileUrlThumb`: API link to the file preview
+* `fileUrlView`: web URL to view the file in a browser
+
+### SkypeImageMsg
+
+Inherits from **SkypeFileMsg**.
 
 ## Events
 
