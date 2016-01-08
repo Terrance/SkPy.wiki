@@ -140,6 +140,7 @@ Additional fields:
 * `fileUrlFull`: API link to the file object
 * `fileUrlThumb`: API link to the file preview
 * `fileUrlView`: web URL to view the file in a browser
+* `fileContent`: byte string of the file's content
 
 ### SkypeImageMsg
 
