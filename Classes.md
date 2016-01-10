@@ -189,6 +189,8 @@ Both inherit from **SkypeMessageEvent**.
 
 ### SkypeCallEvent
 
+Inherits from **SkypeMessageEvent**.
+
 ### SkypeChatUpdateEvent
 
 Additional fields:
