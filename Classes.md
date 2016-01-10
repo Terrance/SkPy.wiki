@@ -146,6 +146,24 @@ Additional fields:
 
 Inherits from **SkypeFileMsg**.
 
+### SkypeCallMsg
+
+Inherits from **SkypeMsg**.
+
+Additional fields:
+* `state`: current state of the call (started or ended)
+
+### SkypeMemberMsg
+
+Inherits from **SkypeMsg**.
+
+Additional fields:
+* `member`: user added to or removed from the conversation
+
+### SkypeMemberAddMsg, SkypeMemberRemoveMsg
+
+Both inherit from **SkypeMemberMsg**.
+
 ## Events
 
 ### SkypeEvent
@@ -173,6 +191,8 @@ Additional fields:
 
 Both inherit from **SkypeMessageEvent**.
 
+### SkypeCallEvent
+
 ### SkypeChatUpdateEvent
 
 Additional fields:
@@ -181,3 +201,9 @@ Additional fields:
 
 Additional methods:
 * `consume()`: mark the conversation as up-to-date
+
+### SkypeChatMemberEvent
+
+Additional fields:
+* `users`: list of property links to each **SkypeUser** in the conversation
+* `chat`: property link to the related **SkypeChat**
