@@ -103,6 +103,8 @@ Additional methods:
 * `removeMember(id)`: remove a user from the conversation
 * `leave()`: leave the conversation and stop receiving messages
 
+## Messages
+
 ### SkypeMsg
 
 Static methods:
@@ -123,16 +125,14 @@ Fields:
 Methods:
 * `plain([entities])`: convert a rich message to plain text
 
-### SkypeContactMsg
+All the following types inherit from **SkypeMsg** unless specified otherwise.
 
-Inherits from **SkypeMsg**.
+### SkypeContactMsg
 
 Additional fields:
 * `contact`: property link to the related **SkypeUser**
 
 ### SkypeFileMsg
-
-Inherits from **SkypeMsg**.
 
 Additional fields:
 * `fileName`: filename of the file
@@ -148,14 +148,10 @@ Inherits from **SkypeFileMsg**.
 
 ### SkypeCallMsg
 
-Inherits from **SkypeMsg**.
-
 Additional fields:
 * `state`: current state of the call (started or ended)
 
 ### SkypeMemberMsg
-
-Inherits from **SkypeMsg**.
 
 Additional fields:
 * `member`: user added to or removed from the conversation
