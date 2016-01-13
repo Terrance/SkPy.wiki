@@ -70,8 +70,8 @@ Fields:
 
 Methods:
 * `getMsgs()`: retrieve a list of any new messages since the last call
-* `sendMsg(content[, edit])`: send a new message, or edit an existing one
-* `sendFile(content, name)`: upload a file or photo attachment
+* `sendMsg(content[, me][, rich][, edit])`: send a new message, or edit an existing one
+* `sendFile(content, name[, image])`: upload a file or photo attachment
 * `sendContact(contact)`: share a contact to the conversation
 * `delete()`: delete the local conversation and history
 
@@ -117,13 +117,17 @@ Static methods:
 
 Fields:
 * `id`: the message identifier, probably a timestamp
-* `editId`: if an edit, a reference to the original message
-* `time`: date and time of the message arriving
 * `type`: raw message type
+* `time`: date and time of the message arriving
+* `editId`: if an edit, a reference to the original message
+* `user`: property link to the related **SkypeUser**
+* `chat`: property link to the related **SkypeChat**
 * `content`: the body of the message
 
 Methods:
 * `plain([entities])`: convert a rich message to plain text
+* `edit(content[, me][, rich])`: perform an edit of the message
+* `delete()`: remove the message from the conversation
 
 All the following types inherit from **SkypeMsg** unless specified otherwise.
 
