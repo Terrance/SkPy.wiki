@@ -1,5 +1,11 @@
 This is a list of available classes in SkyPy.  Internally, each class is instantiated with a parent Skype instance, and the raw dict from the Skype API call (accessible via the `raw` property).
 
+## Core
+
+### SkypeObj
+
+Base object type, inherited by most other types.
+
 ### Skype
 
 Fields:
@@ -18,9 +24,13 @@ Methods:
 * `setPresence([online])`: set the current user's status to Online or Hidden
 * `setAvatar(file)`: update the current user's profile picture
 
-### SkypeObj
+### SkypeEventLoop
 
-Base object type, inherited by most other types.
+Inherits from **Skype**.
+
+Additional methods:
+* `loop()`: continuously poll for events
+* `onEvent(event)`: stub method to act on an event
 
 ## Users
 
@@ -209,3 +219,39 @@ Additional methods:
 Additional fields:
 * `users`: list of property links to each **SkypeUser** in the conversation
 * `chat`: property link to the related **SkypeChat**
+
+## Inheritance tree
+
+* _object_
+  * SkypeObj
+    * Skype
+      * SkypeEventLoop
+    * SkypeConnection
+    * SkypeUser
+      * SkypeContact
+    * SkypeRequest
+    * SkypeChat
+      * SkypeSingleChat
+      * SkypeGroupChat
+    * SkypeMsg
+      * SkypeContactMsg
+      * SkypeFileMsg
+        * SkypeImageMsg
+      * SkypeCallMsg
+      * SkypeMemberMsg
+        * SkypeAddMemberMsg
+        * SkypeRemoveMemberMsg
+    * SkypeEvent
+      * SkypePresenceEvent
+      * SkypeEndpointEvent
+      * SkypeTypingEvent
+      * SkypeMessageEvent
+        * SkypeNewMessageEvent
+        * SkypeEditMessageEvent
+      * SkypeCallEvent
+      * SkypeChatUpdateEvent
+      * SkypeChatMemberEvent
+* _Exception_
+  * SkypeException
+    * SkypeApiException
+    * SkypeAuthException
