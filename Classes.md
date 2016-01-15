@@ -160,7 +160,7 @@ Additional fields:
 Additional fields:
 * `member`: user added to or removed from the conversation
 
-### SkypeMemberAddMsg, SkypeMemberRemoveMsg
+### SkypeAddMemberMsg, SkypeRemoveMemberMsg
 
 Both inherit from **SkypeMemberMsg**.
 
