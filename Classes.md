@@ -10,12 +10,9 @@ Base object type, inherited by most other types.
 
 Fields:
 * `user`: property link to the **SkypeUser** of the logged-in account
-* `contacts`: list of contacts for the current user
+* `contacts`: property link to the **SkypeContacts** collection
 
 Methods:
-* `getContact(id)`: retrieve a specific contact by their username
-* `searchUsers(query)`: search the Skype Directory for users
-* `getUser(id)`: retrieve public information about any user
 * `getChats()`: retrieve a list of any new conversations since the last call
 * `getChat(id)`: retrieve a specific conversation by its identifier
 * `createChat([members], [admins])`: create a new group conversation
@@ -60,6 +57,15 @@ Additional fields:
 
 Additional methods:
 * `delete()`: remove the contact from the current user's contact list
+
+### SkypeContacts
+
+Use key lookups to retrieve and cache contact objects as needed.
+
+Methods:
+* `contact(id)`: retrieve a specific contact by their username
+* `user(id)`: retrieve public information about any user
+* `search(query)`: search the Skype Directory for users
 
 ### SkypeRequest
 
