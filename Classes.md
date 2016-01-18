@@ -15,6 +15,7 @@ Base collection type, used to hold multiple objects of another type.
 Fields:
 * `user`: property link to the **SkypeUser** of the logged-in account
 * `contacts`: property link to the **SkypeContacts** collection
+* `chats`: property link to the **SkypeChats** collection
 
 Methods:
 * `getEvents()`: retrieve a list of any new events since the last call
