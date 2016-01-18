@@ -1,10 +1,14 @@
 This is a list of available classes in SkyPy.  Internally, each class is instantiated with a parent Skype instance, and the raw dict from the Skype API call (accessible via the `raw` property).
 
-## Core
-
 ### SkypeObj
 
 Base object type, inherited by most other types.
+
+### SkypeObjs
+
+Base collection type, used to hold multiple objects of another type.
+
+## Core
 
 ### Skype
 
@@ -13,10 +17,6 @@ Fields:
 * `contacts`: property link to the **SkypeContacts** collection
 
 Methods:
-* `getChats()`: retrieve a list of any new conversations since the last call
-* `getChat(id)`: retrieve a specific conversation by its identifier
-* `createChat([members], [admins])`: create a new group conversation
-* `getRequests()`: retrieve a list of contact requests
 * `getEvents()`: retrieve a list of any new events since the last call
 * `setPresence([online])`: set the current user's status to Online or Hidden
 * `setAvatar(file)`: update the current user's profile picture
@@ -66,6 +66,7 @@ Methods:
 * `contact(id)`: retrieve a specific contact by their username
 * `user(id)`: retrieve public information about any user
 * `search(query)`: search the Skype Directory for users
+* `requests()`: retrieve a list of contact requests
 
 ### SkypeRequest
 
@@ -118,6 +119,15 @@ Additional methods:
 * `addMember(id[, admin])`: add a user to the conversation, or update admin status
 * `removeMember(id)`: remove a user from the conversation
 * `leave()`: leave the conversation and stop receiving messages
+
+### SkypeChats
+
+Use key lookups to retrieve and cache chat objects as needed.
+
+Methods:
+* `chat(id)`: retrieve a specific conversation by its identifier
+* `recent()`: retrieve a list of any new conversations since the last call
+* `create([members], [admins])`: create a new group conversation
 
 ## Messages
 
@@ -257,6 +267,9 @@ Additional fields:
       * SkypeCallEvent
       * SkypeChatUpdateEvent
       * SkypeChatMemberEvent
+    * SkypeObjs
+      * SkypeContacts
+      * SkypeChats
 * _Exception_
   * SkypeException
     * SkypeApiException
